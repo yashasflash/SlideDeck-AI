@@ -413,10 +413,11 @@ export default function App() {
               <input type="text" spellCheck={true} value={inputs.title} onChange={e => setInputs({...inputs, title: e.target.value})} placeholder="e.g., Smart Solar Integration, Q4 Financial Review..." className={`w-full px-4 py-3 bg-slate-950/80 border border-slate-700 rounded-xl text-base text-slate-200 focus:outline-none focus:${activeColor.border} shadow-inner transition-colors`} autoFocus />
             </div>
 
-            {persona === "student" && (
+           {persona === "student" && (
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 p-6 bg-slate-800/30 rounded-2xl border border-slate-700/50">
                 <div className="md:col-span-2">
-                  <label className={`text-xs font-bold ${activeColor.text} uppercase tracking-wider mb-2 flex items-center gap-2`}><Layers className="w-4 h-4"/> Project Type</label>
+                  {/* FIX: Replaced undefined <Layers /> with icon */}
+                  <label className={`text-xs font-bold ${activeColor.text} uppercase tracking-wider mb-2 flex items-center gap-2`}><Layout className="w-4 h-4"/> Project Type</label>
                   <select value={inputs.studentProjectType} onChange={e => {
                     const val = e.target.value;
                     setInputs({...inputs, studentProjectType: val, hardware: (val === 'software' || val === 'theory') ? '' : inputs.hardware, software: (val === 'hardware' || val === 'theory') ? '' : inputs.software})
@@ -687,10 +688,5 @@ export default function App() {
   );
 }
 
-function ArrowRight({ className }) {
-  return (
-    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth={3} stroke="currentColor" className={className}>
-      <path strokeLinecap="round" strokeLinejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" />
-    </svg>
-  );
-}
+// 
+
